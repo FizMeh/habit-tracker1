@@ -1,0 +1,106 @@
+
+openapi: 3.0.3
+
+info:
+  title: Habit Tracker API
+  description: API для управления привычками и отслеживания их выполнения.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:5000
+    description: Локальный сервер
+
+paths:
+  /:
+    get:
+      summary: Проверка работы сервера
+      responses:
+        '200':
+          description: Сервер работает
+
+  /habits:
+    get:
+      summary: Получить список привычек
+      responses:
+        '200':
+          description: Список привычек получен
+
+    post:
+      summary: Добавить привычку
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+              properties:
+                name:
+                  type: string
+                  example: Спорт
+                description:
+                  type: string
+                  example: Тренироваться каждый день
+      responses:
+        '201':
+          description: Привычка создана
+        '400':
+          description: Ошибка входных данных
+
+  /habits/{habit_id}:
+    put:
+      summary: Изменить привычку
+      parameters:
+        - name: habit_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+              properties:
+                name:
+                  type: string
+                description:
+                  type: string
+      responses:
+        '200':
+          description: Привычка обновлена
+        '404':
+          description: Привычка не найдена
+
+    delete:
+      summary: Удалить привычку
+      parameters:
+        - name: habit_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Привычка удалена
+        '404':
+          description: Привычка не найдена
+
+  /habits/{habit_id}/complete:
+    patch:
+      summary: Изменить статус выполнения привычки
+      parameters:
+        - name: habit_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Статус изменён
+        '404':
+          description: Привычка не найдена
